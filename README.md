@@ -1,6 +1,6 @@
 # Checkout Conversion Guardrail Study
 
-**Recommendation: SHIP.**
+
 
 This project evaluates a simulated 36,000-user checkout experiment end to end: experiment design, data validation, primary-metric inference, revenue guardrails, segment diagnostics, novelty checks, and a final rollout recommendation.
 

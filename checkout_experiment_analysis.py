@@ -326,7 +326,7 @@ def main() -> int:
     mde_met = bool(conv["absolute_lift"] >= MDE_ABSOLUTE)
     srm_pass = bool(srm["p"] > 0.001)
     ship = bool(conversion_sig and mde_met and non_inferior and srm_pass and not negative_segments)
-    decision = "SHIP" if ship else "HOLD FOR REVIEW"
+    decision = "RECOMMEND ROLLOUT" if ship else "RECOMMEND HOLD"
 
     daily = (
         clean.groupby(["session_date", "variant"])["converted"]

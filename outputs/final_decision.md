@@ -13,7 +13,7 @@ revenue-per-visitor guardrail cleared non-inferiority: RPV moved from **₦1,791
 **[+₦140.83, +₦369.93]** versus a non-inferiority floor of
 **−₦35.82**.
 
-**Recommendation: SHIP.** The conversion lift is statistically and practically meaningful, and the
+ The conversion lift is statistically and practically meaningful, and the
 revenue guardrail remains within the pre-registered non-inferiority margin.
 
 ## 2. Primary outcome — Did conversion improve?
@@ -91,7 +91,7 @@ after adjustment.
 1. **Did conversion improve?** **Yes** — one-sided p = 0.000, and the +1 pp practical threshold was met.
 2. **Was revenue per visitor preserved?** **Yes** — bootstrap CI clears the non-inferiority floor.
 3. **Which segments benefited most?** Mobile shows the largest positive lift; segment evidence is diagnostic only.
-4. **Should the business implement the new checkout?** **Yes** — SHIP.
+4. **Should the business implement the new checkout?** **Yes** — .
 
 > **Caveat:** This is a deterministic simulated dataset built to demonstrate experiment design and decision
 > discipline. The result should not be read as evidence about a real checkout redesign.

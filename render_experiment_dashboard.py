@@ -140,8 +140,8 @@ def main() -> int:
     for row, adjusted_p in zip(segment_rows, bh(pvalues)):
         row["p_bh"] = adjusted_p
 
-    decision = "SHIP" if g("decision_ship") == 1 else "HOLD FOR REVIEW"
-    verdict_class = "go" if decision == "SHIP" else "hold"
+    decision = "RECOMMEND ROLLOUT" if g("decision_ship") == 1 else "RECOMMEND HOLD"
+    verdict_class = "go" if decision == "RECOMMEND ROLLOUT" else "hold"
     conversion_sig = g("conversion_p_one_sided") < 0.05
     mde_met = g("absolute_lift") >= 0.01
     ni_met = g("non_inferiority_concluded") == 1
