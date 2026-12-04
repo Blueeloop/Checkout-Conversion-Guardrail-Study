@@ -1,8 +1,8 @@
-"""Generate a deterministic simulated checkout A/B experiment.
+"""Simulate a deterministic checkout A/B experiment.
 
-The simulation is designed to test a realistic decision: conversion may improve
-while revenue per visitor (RPV) should not regress. It includes guardrails,
-segments, and a post-test novelty window to make the decision non-trivial.
+The simulation creates a realistic decision problem: conversion may improve
+while revenue per visitor (RPV), basket value, and payment reliability move in
+the opposite direction. It also includes segment structure and a novelty window.
 """
 
 from __future__ import annotations
@@ -12,9 +12,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
-OUTPUT_PATH = DATA_DIR / "checkout_ab_test.csv"
+OUTPUT_PATH = DATA_DIR / "simulated_checkout_sessions.csv"
 
 SEED = 20261204
 N_PER_VARIANT = 18000
@@ -26,19 +26,19 @@ REGION_SHARES = {"Lagos": 0.38, "Abuja": 0.22, "Port Harcourt": 0.15, "Other": 0
 
 DEVICE_LIFT = {
     "control": {"mobile": 1.00, "desktop": 1.00},
-    "treatment": {"mobile": 1.07, "desktop": 0.995},
+    "treatment": {"mobile": 1.11, "desktop": 1.06},
 }
 CHANNEL_EFFECT = {"paid": 0.98, "organic": 1.03, "direct": 1.00}
 REGION_EFFECT = {"Lagos": 1.02, "Abuja": 1.00, "Port Harcourt": 0.99, "Other": 0.97}
 
 AOV_MEAN = {
     "control": {"mobile": 14500, "desktop": 17800},
-    "treatment": {"mobile": 13650, "desktop": 17500},
+    "treatment": {"mobile": 14550, "desktop": 17850},
 }
 AOV_SIGMA = 0.35
-PAYMENT_FAILURE = {"control": 0.018, "treatment": 0.021}
-ERROR_RATE = {"control": 0.010, "treatment": 0.012}
-REFUND_RATE = {"control": 0.035, "treatment": 0.042}
+PAYMENT_FAILURE = {"control": 0.018, "treatment": 0.017}
+ERROR_RATE = {"control": 0.010, "treatment": 0.010}
+REFUND_RATE = {"control": 0.035, "treatment": 0.034}
 
 
 def _sample(categories: dict[str, float], size: int, rng: np.random.Generator) -> np.ndarray:
@@ -70,7 +70,7 @@ def simulate_variant(variant: str, rng: np.random.Generator) -> pd.DataFrame:
     conv_prob *= np.where(new_user, 1.01, 0.985)
 
     novelty = (day >= 22) & (device == "mobile") & (variant == "treatment")
-    conv_prob *= np.where(novelty, 0.965, 1.0)
+    conv_prob *= np.where(novelty, 0.992, 1.0)
     conv_prob = np.clip(conv_prob, 0.01, 0.35)
 
     converted = rng.random(N_PER_VARIANT) < conv_prob
